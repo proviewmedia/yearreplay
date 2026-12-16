@@ -175,8 +175,8 @@ img { display: block; }
 body.is-playing .page-sound { display: none; }
 .page-sound-label { display: none; }
 /* Until music is playing, the button reads "Play music" so it is clear sound is one tap away */
-body:not(.music-on) .page-sound:not(.is-muted) { width: auto; padding: 0 16px 0 12px; border-radius: 22px; display: flex; gap: 8px; align-items: center; }
-body:not(.music-on) .page-sound:not(.is-muted) .page-sound-label { display: inline; font-size: 14px; font-weight: 600; }
+body:not(.music-on):not(.is-playing) .page-sound:not(.is-muted) { width: auto; padding: 0 16px 0 12px; border-radius: 22px; display: flex; gap: 8px; align-items: center; }
+body:not(.music-on):not(.is-playing) .page-sound:not(.is-muted) .page-sound-label { display: inline; font-size: 14px; font-weight: 600; }
 .is-paused .pause-btn .i-play { display: block; }
 .is-paused .pause-btn .i-pause { display: none; }
 
