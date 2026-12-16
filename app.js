@@ -87,7 +87,21 @@
   $("cl-text").textContent = R.closing.text;
   $("cl-signoff").textContent = R.closing.signoff;
   $("cl-from").textContent = R.from;
-  $("foot").textContent = (R.from) + " / " + R.year;
+  var foot = $("foot");
+  var fromLine = document.createElement("p");
+  fromLine.textContent = R.from + " / " + R.year;
+  var credit = document.createElement("p");
+  credit.className = "credit";
+  credit.appendChild(document.createTextNode("Designed and created by "));
+  var a = document.createElement("a");
+  a.href = "https://www.proviewstudio.com";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "Proview Studio";
+  credit.appendChild(a);
+  credit.appendChild(document.createTextNode(". Want your own? We can make one for anyone, or you can make your own."));
+  foot.appendChild(fromLine);
+  foot.appendChild(credit);
 
   var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
   var segs = Array.prototype.slice.call(document.querySelectorAll(".seg i"));

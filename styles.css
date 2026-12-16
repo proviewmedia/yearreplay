@@ -212,6 +212,9 @@ body:not(.music-on):not(.is-playing) .page-sound:not(.is-muted) .page-sound-labe
 .pill:hover { transform: translateY(-1px); }
 .closing .pill { margin-top: 36px; }
 footer { text-align: center; padding: 32px 24px calc(48px + env(safe-area-inset-bottom)); font-size: 13px; color: var(--muted); }
+footer p { margin: 0; }
+footer .credit { margin: 10px auto 0; max-width: 34em; line-height: 1.5; }
+footer .credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 
 /* ---------- Photo stacks: two or three prints of one event, like the About page ---------- */
