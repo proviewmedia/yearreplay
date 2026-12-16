@@ -9,6 +9,8 @@
 window.REPLAY = {
   year: "2026",
   from: "Jenn & Mel",
+  // Name at the very end of the page (closing signature and footer)
+  signature: "Jenn, Mel & Jaia",
   secondsPerMoment: 5,
   // Background music for the replay. Public domain: US Air Force Band of Mid-America, Jingle Bells (2020), via Wikimedia Commons.
   music: "audio/jingle-bells.mp3",
