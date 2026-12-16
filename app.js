@@ -86,8 +86,8 @@
   $("cl-title").textContent = R.closing.title;
   $("cl-text").textContent = R.closing.text;
   $("cl-signoff").textContent = R.closing.signoff;
-  $("cl-from").textContent = R.signature || R.from;
-  $("foot").textContent = (R.signature || R.from) + " / " + R.year;
+  $("cl-from").textContent = R.from;
+  $("foot").textContent = (R.from) + " / " + R.year;
 
   var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
   var segs = Array.prototype.slice.call(document.querySelectorAll(".seg i"));
