@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Year, on Replay | Jenn &amp; Mel</title>
+  <meta name="claude:search" content="A digital holiday card that plays back a year as a timed story of full-screen photo and stat cards, with pause and sound controls and looping holiday music. It ends on a one-screen summary of the year, then opens into a scrollable page of every moment and a holiday message. Bright white pages with tomato, marigold, cobalt and rose colour fields and elegant serif numbers with handwritten headings.">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A digital holiday card from Jenn and Mel.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yearreplay.com/">
+  <meta property="og:title" content="Our Year, on Replay | Jenn &amp; Mel">
+  <meta property="og:description" content="A digital holiday card from Jenn and Mel. Press play.">
+  <meta property="og:image" content="https://yearreplay.com/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Timed part: full-screen player shown on top of the page while playing -->
+  <div class="stage" id="stage">
+
+    <section class="screen player is-active" id="player" aria-roledescription="slideshow">
+      <div class="segments" id="segments"></div>
+      <div class="top-actions">
+        <button class="pause-btn ctl" id="pause" aria-label="Pause">
+          <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.2v13.6a1 1 0 0 0 1.53.85l10.2-6.8a1 1 0 0 0 0-1.7L8.53 4.35A1 1 0 0 0 7 5.2Z"/></svg>
+        </button>
+        <button class="sound-btn ctl" id="sound" aria-label="Turn sound off" aria-pressed="true">
+          <svg class="i-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg>
+          <svg class="i-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+        </button>
+        <button class="close-btn ctl" id="close" aria-label="Close the replay">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="slides" id="slides"></div>
+      <button class="tap tap-prev" id="prev" aria-label="Previous"></button>
+      <button class="tap tap-next" id="next" aria-label="Next"></button>
+      <div class="arrows">
+        <button id="a-prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button id="a-next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- The page: cover with play button, then scroll for everything -->
+  <main class="page" id="page">
+    <header class="cover" id="cover">
+      <div class="collage" id="collage" aria-hidden="true"></div>
+      <p class="kicker" id="cv-kicker"></p>
+      <p class="big-year" id="cv-year" aria-hidden="true"></p>
+      <h1 id="cv-title"></h1>
+      <button class="play-btn" id="play" aria-label="Play our year">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.2v13.6a1 1 0 0 0 1.53.85l10.2-6.8a1 1 0 0 0 0-1.7L8.53 4.35A1 1 0 0 0 7 5.2Z"/></svg>
+      </button>
+      <p class="play-label">Play the replay</p>
+      <a class="down-cue" href="#year">Scroll for more
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </header>
+
+    <section class="year" id="year"></section>
+
+    <section class="sum-wrap" id="summary"><div class="summary reveal" id="page-summary"></div></section>
+
+    <section class="closing">
+      <h2 id="cl-title"></h2>
+      <p id="cl-text"></p>
+      <p class="signoff" id="cl-signoff"></p>
+      <p class="signature" id="cl-from"></p>
+      <button class="pill" id="again">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Watch it again
+      </button>
+    </section>
+    <footer id="foot"></footer>
+  </main>
+
+  <!-- Music on/off while reading the page -->
+    <button class="sound-btn ctl page-sound" id="page-sound" aria-label="Turn sound off" aria-pressed="true">
+      <svg class="i-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg>
+      <svg class="i-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+      <span class="page-sound-label">Play music</span>
+    </button>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
