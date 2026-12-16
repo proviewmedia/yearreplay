@@ -201,7 +201,11 @@
     $("pause").setAttribute("aria-label", "Play");
   }
 
+  // Analytics events: who pressed Play, and who watched to the end.
+  function track(name, params) { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); }
+
   function startReplay() {
+    track("replay_start");
     setMode("player");
     musicOn();
     go(0); play();
@@ -209,6 +213,7 @@
 
   // Leave the player. After a full replay, land on the summary near the end of the page.
   function toPage(finished) {
+    if (finished) track("replay_complete");
     setMode("page");
     pause();
     if (finished) {
